@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Insert title here</title>
+</head>
+
+<body>
+	<section>
+		<div class="px-4">
+			<!-- title -->
+			<p class="text-center fs-3 fw-bolder">Add Product</p>
+			<!-- title -->
+
+			<hr>
+			<div class="row mt-5">
+				<div class="col-md-8 offset-md-2">
+
+					<div class="text-center ">
+						<!-- message session -->
+						<th:block th:if="${session.succMsg}">
+							<p class="text-success fw-bold">[[${session.succMsg}]]</p>
+							<th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+						</th:block>
+
+						<th:block th:if="${session.errorMsg}">
+							<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+							<th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+						</th:block>
+						<!-- message session -->
+					</div>
+					<div class="form-add">
+						<!-- form add product -->
+						<form action="/admin/saveProduct" method="post" enctype="multipart/form-data">
+							<div class="mb-3 form-floating">
+								<input type="text" name="title" class="form-control" placeholder="">
+								<label for="title">Enter Title</label>
+							</div>
+
+							<div class="mb-3 form-floating">
+								<textarea class="form-control" name="description" placeholder=""
+									style="height:6rem ;"></textarea>
+								<label for="description">Enter Description</label>
+							</div>
+
+							<div class="mb-3 form-floating">
+								<select class="form-select" name="category">
+									<option selected>select category</option>
+									<option th:each="c:${categories}" th:value="${c.id}">[[${c.name}]]</option>
+								</select>
+								<label for="category">Category</label>
+							</div>
+
+							<div class="mb-3 form-floating">
+								<input type="number" name="price" class="form-control" placeholder="">
+								<label for="price">Enter Price</label>
+							</div>
+							<div class="mb-3">
+								<label>Status</label>
+
+								<div class="form-check">
+									<input class="form-check-input" type="radio" checked value="true" name="isActive"
+										id="flexRadioDefault1">
+									<label class="form-check-label" for="flexRadioDefault1">
+										Active </label>
+								</div>
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="isActive" value="false"
+										id="flexRadioDefault2"> <label class="form-check-label" for="flexRadioDefault2">
+										Inactive </label>
+								</div>
+
+							</div>
+							<div class="row">
+								<div class="col">
+									<div class="mb-3 form-floating">
+										<input type="text" name="stock" class="form-control" placeholder="">
+										<label for="stock">Enter Stock</label>
+									</div>
+								</div>
+
+								<div class="col">
+									<div class="mb-3 form-floating">
+										<input type="file" name="file" class="form-control">
+										<label>Upload Image</label>
+									</div>
+								</div>
+
+							</div>
+							<!-- submit -->
+							<button class="btn btn-primary col-md-12">Add</button>
+							<!-- submit -->
+
+						</form>
+						<!-- form add product -->
+
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+
+</html>

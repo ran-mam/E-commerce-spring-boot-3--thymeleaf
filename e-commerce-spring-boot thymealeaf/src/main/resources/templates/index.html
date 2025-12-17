@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Insert title here</title>
+</head>
+
+<body>
+	<section>
+		<div class="px-4 mt-sm-5 mt-2">
+			<!-- carousel product  -->
+			<!-- <div id="carouselSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+			<div class="carousel-inner">
+				<div class="carousel-item active">
+					<img src="..." class="d-block w-100" alt="...">
+				</div>
+				<div class="carousel-item">
+					<img src="..." class="d-block w-100" alt="...">
+				</div>
+				<div class="carousel-item">
+					<img src="..." class="d-block w-100" alt="...">
+				</div>
+			</div>
+		</div> -->
+			<!-- carousel product  -->
+
+
+			<!-- title category -->
+			<p class="text-center fs-4 fw-bold">Category</p>
+			<!-- title category -->
+
+			<hr>
+
+			<!-- category list -->
+			<div class="category-container d-flex flex-wrap">
+				<div th:each="c:${category}">
+					<a th:href="@{'/products?category='+${c.name}}"
+						class="text-decoration-none text-black fw-semibold d-flex justify-content-center">
+						<div class="card mx-3 card-category shadow p-3 mb-5 bg-primary rounded-5 border-black border-3">
+							<div class="card-body text-center">
+								<img class="rounded-circle" th:src="@{'img/category_img/'+${c.image}}" width="140px"
+									height="140px"><br>
+								<span>[[${c.name}]]</span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+			<!-- category list -->
+
+			<p class="text-center fs-4 fw-bold">Latest Product</p>
+			<hr>
+
+			<!-- product list -->
+			<div class="product-container d-flex flex-wrap position-relative">
+				<div th:each="p:${products}">
+					<div class="card card-product shadow border-0 mx-5 p-3 mb-5 bg-body-tertiary rounded position-relative">
+						<div class="card-body text-center">
+							<img alt="" th:src="@{'img/product_img/'+${p.image}}" class="" width="180px" height="180px">
+							<p class="text-center">
+								<a th:href="@{'/product/'+${p.id}}" class="text-decoration-none">
+									[[${p.title}]]
+								</a>
+							</p>
+							<span id="product-price" class="position-absolute top-0 end-0 badge bg-primary fs-6">[[${p.price}]]</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- product list -->
+
+		</div>
+
+		<!-- End Latest Product Module -->
+	</section>
+	
+</body>
+
+</html>
+
+<script>
+	var productPrice = document.querySelectorAll('#product-price');
+	productPrice.forEach(priceItem => {
+		var price = priceItem.textContent;
+		priceItem.textContent = price.substring(0, price.indexOf('.'))+'$';
+	})
+</script>
+

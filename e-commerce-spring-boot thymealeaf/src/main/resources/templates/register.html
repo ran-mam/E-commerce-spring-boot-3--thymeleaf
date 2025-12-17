@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Insert title here</title>
+</head>
+
+<body>
+	<section class="register">
+		<div class="container p-5">
+			<div class="row">
+				<div class="col-md-5 p-5">
+					<img class="img-fluid" id="img-ecommerce" alt="" src="img/ecom.png">
+				</div>
+				<div class="col-md-7 p-2">
+					<div class="card shadow-lg p-3 mb-5 rounded border-0">
+
+						<div class="card-header text-center">
+							<p class="fs-4 text-center fw-bold">Register</p>
+							<th:block th:if="${session.succMsg}">
+								<p class="text-success fw-bold">[[${session.succMsg}]]</p>
+								<th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+
+							<th:block th:if="${session.errorMsg}">
+								<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+								<th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+						</div>
+
+						<div class="card-body py-5">
+							<!-- form -->
+							<form action="/saveUser" enctype="multipart/form-data" id="userRegister" novalidate
+								method="post">
+								<div class="row">
+									<div class="col">
+										<div class="form-floating mb-4">
+											<input type="text"
+												class="form-control border-0 rounded-0 border-bottom border-dark shadow"
+												id="name" placeholder="Enter your full name" name="name" required>
+											<label for="name">Full name</label>
+										</div>
+									</div>
+
+									<div class="col">
+										<div class="form-floating mb-4">
+											<input type="number"
+												class="form-control border-0 rounded-0 border-bottom border-dark shadow"
+												id="mobileNumber" placeholder="Enter phone number" name="mobileNumber"
+												required>
+											<label for="mobileNumber">Mobile number</label>
+										</div>
+
+									</div>
+								</div>
+
+								<div class="form-floating mb-4">
+									<input type="text"
+										class="form-control border-0 rounded-0 border-bottom border-dark shadow"
+										id="email" placeholder="Enter email" name="email" required>
+									<label for="email">Email</label>
+								</div>
+
+
+								<div class="row">
+									<div class="col">
+										<div class="form-floating mb-4">
+											<input type="text"
+												class="form-control border-0 rounded-0 border-bottom border-dark shadow"
+												id="address" placeholder="Enter address" name="address" required>
+											<label for="address">Address</label>
+										</div>
+									</div>
+
+									<div class="col">
+										<div class="form-floating mb-4">
+											<input type="text"
+												class="form-control border-0 rounded-0 border-bottom border-dark shadow"
+												id="city" placeholder="Enter city" name="city" required>
+											<label for="city">City</label>
+										</div>
+									</div>
+
+								</div>
+
+								<div class="row">
+									<div class="col">
+										<div class="form-floating mb-4">
+											<input type="text"
+												class="form-control border-0 rounded-0 border-bottom border-dark shadow"
+												id="state" placeholder="Enter state" name="state" required>
+											<label for="state">State</label>
+										</div>
+									</div>
+
+									<div class="col">
+										<div class="form-floating mb-4">
+											<input type="number"
+												class="form-control border-0 rounded-0 border-bottom border-dark shadow"
+												id="pinCode" placeholder="Enter pinCode" name="pinCode" required>
+											<label for="pinCode">Pin code</label>
+										</div>
+									</div>
+
+								</div>
+
+								<div class="row">
+									<div class="col">
+										<div class="form-floating mb-4">
+											<input type="password"
+												class="form-control border-0 rounded-0 border-bottom border-dark shadow"
+												id="password" placeholder="Enter password" name="password" required>
+											<label for="password">Password</label>
+										</div>
+									</div>
+
+									<div class="col">
+										<div class="form-floating mb-4">
+											<input type="password"
+												class="form-control border-0 rounded-0 border-bottom border-dark shadow"
+												id="confirmpassword" placeholder="Enter confirm password"
+												name="confirmpassword" required>
+											<label for="confirmpassword">Confirm password</label>
+										</div>
+									</div>
+
+								</div>
+
+								<div class="mb-4">
+									<label class="form-label">Profile Image</label>
+									<input class="form-control border-dark rounded-0" name="img" type="file">
+								</div>
+
+								<!-- submit -->
+								<button type="submit" class="btn bg-dark text-white w-100">Register</button>
+								<!-- submit -->
+
+							</form>
+							<!-- form -->
+						</div>
+
+						<div class="card-footer text-center">
+							have an account ? <a href="/login" class="text-decoration-none fw-bold text-dark">Login
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</section>
+</body>
+
+</html>

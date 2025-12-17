@@ -1,0 +1,147 @@
+@charset "utf-8";
+
+.card-sh {
+	box-shadow: 0 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.cat-div {
+	box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+}
+
+.error {
+	color: red;
+}
+
+
+/* --------------------menu for admin-------------------- */
+#wrapper {
+	overflow-x: hidden;
+
+	.primary-text {
+		color: var(--main-text-color);
+	}
+
+	.second-text {
+		color: var(--second-text-color);
+	}
+
+	.primary-bg {
+		background-color: var(--main-bg-color);
+	}
+
+	.secondary-bg {
+		background-color: var(--second-bg-color);
+	}
+
+	.sidebar-wrapper {
+		height: 100vh;
+		margin-left: -15rem;
+		transition: margin .25s ease-out;
+		position: fixed;
+		z-index:3;
+
+		.sidebar-heading {
+			padding: .875rem 1.25rem;
+			font-size: 1.2rem;
+		}
+
+		.list-group {
+			width: 15rem;
+
+			.list-group-item {
+				border: none;
+				padding: 20px 30px;
+			}
+
+			.list-group-item.active {
+				background-color: transparent;
+				color: var(--main-text-color);
+				font-weight: bold;
+				border: none;
+			}
+		}
+	}
+
+	.page-content-wrapper {
+		margin-left: 15rem;
+		transition: margin .25s ease-in-out;
+		min-width: 100%;
+
+		.navbar-toggler {
+			border: none;
+		}
+
+		#menu-toggle {
+			cursor: pointer;
+		}
+
+		.collapse {
+			.dropdown-menu[data-bs-popper] {
+				top: 80%;
+				left: auto;
+				margin-top: var(--bs-dropdown-spacer);
+			}
+		}
+	}
+}
+
+.rounded-full {
+	border-radius: 100%;
+}
+
+
+#wrapper.toggled {
+	.sidebar-wrapper {
+		margin-left: 0;
+	}
+
+	.page-content-wrapper {
+		margin-left: 0;
+	}
+}
+
+@media screen and (max-width:640px) {
+	#wrapper {
+		.page-content-wrapper {
+			.navbar {
+				padding: 0;
+			}
+		}
+	}
+}
+
+
+@media screen and (min-width:768px) {
+	#wrapper {
+		.sidebar-wrapper {
+			margin-left: 0;
+		}
+
+		.page-content-wrapper {
+			min-width: 0;
+			width: 100%;
+		}
+	}
+
+	#wrapper.toggled {
+		.sidebar-wrapper {
+			margin-left: -15rem;
+		}
+	}
+}
+
+@media screen and (max-width:768px) {
+	#wrapper {
+		.page-content-wrapper {
+			margin-left: 0;
+		}
+	}
+
+	#wrapper.toggled {
+		#page-content-wrapper {
+			margin-left: 15rem;
+		}
+	}
+}
+
+/* --------------------menu for admin-------------------- */

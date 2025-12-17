@@ -1,0 +1,21 @@
+.category-list {
+    height: calc(100vh - 3.5rem);
+
+    a {
+        position:relative;
+    }
+
+    a:hover {
+        background-color: var(--bs-primary);
+    }
+
+    .act::after {
+        content: '';
+        background-color: var(--bs-light);
+        height: 100%;
+        position: absolute;
+        right: 0;
+        width: 10px;
+        top: 0;
+    }
+}

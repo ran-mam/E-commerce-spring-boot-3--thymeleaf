@@ -1,0 +1,41 @@
+.register {
+	background-image: linear-gradient(to right, #633200, #ff9500);
+
+	.card {
+		background-image: linear-gradient(to right, #ffd000, #ff9500);
+
+		input {
+			background: transparent;
+		}
+
+		input:focus {
+			background: transparent;
+		}
+
+		.form-control:focus~label {
+			color: #000;
+		}
+
+		.form-floating>.form-control-plaintext~label::after,
+		.form-floating>.form-control:focus~label::after,
+		.form-floating>.form-control:not(:placeholder-shown)~label::after,
+		.form-floating>.form-select~label::after {
+			background-color: transparent;
+		}
+	}
+
+	#img-ecommerce {
+		animation :animationImg ease-in-out 1s;
+		animation-iteration-count: infinite;
+		animation-direction: alternate;
+	}
+}
+
+@keyframes animationImg {
+	0% {
+		transform : translateY(-10px)
+	}
+	100% {
+		transform : translateY(0)
+	}
+}

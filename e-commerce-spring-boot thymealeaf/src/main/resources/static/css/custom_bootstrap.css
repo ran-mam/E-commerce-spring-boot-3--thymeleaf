@@ -1,0 +1,56 @@
+/* -----------------------form----------------------- */
+.form-control,
+.form-select {
+    border: none;
+    border-bottom: 1px solid #a9a9a9;
+    border-radius: 0;
+    background-color: #f0f0f083;
+}
+
+.form-floating > .form-control {}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: none;
+    background-color: #d9d9d983;
+}
+
+.form-check-input {
+    cursor: pointer;
+}
+
+.form-check-input:focus {
+    box-shadow: none;
+}
+
+.form-floating>input[type='file'].form-control~label::after {
+    background-color: transparent;
+}
+
+.form-floating>.form-select {
+    cursor: pointer;
+}
+
+.form-floating>.form-control-plaintext~label::after,
+.form-floating>.form-control:not(:placeholder-shown)~label::after,
+.form-floating>.form-select~label::after {
+    background-color: #F7F7F7;
+
+}
+
+.form-floating>.form-control:focus~label::after,
+.form-floating>.form-select:focus~label::after {
+    background-color: #EBEBEB;
+}
+
+.form-floating>.form-control:focus~label,
+.form-floating>.form-select:focus~label {
+    color: var(--bs-primary);
+}
+
+.btn {
+    box-shadow:0 0.125rem 0.25rem 0 rgba(105, 108, 255, 0.4);
+}
+
+
+/* -----------------------form----------------------- */

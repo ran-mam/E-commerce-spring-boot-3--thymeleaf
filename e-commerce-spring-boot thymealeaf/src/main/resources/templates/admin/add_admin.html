@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Insert title here</title>
+</head>
+
+<body>
+	<section>
+		<div class="px-4">
+			<div class="row">
+				<!-- title -->
+				<p class="fs-3 text-center fw-bolder">Add Admin</p>
+				<!-- title -->
+
+				<hr>
+				<div class="col-md-8 p-2 offset-md-2 mt-4">
+
+					<div class="text-center">
+						<!-- session message -->
+						<th:block th:if="${session.succMsg}">
+							<p class="text-success fw-bold">[[${session.succMsg}]]</p>
+							<th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+						</th:block>
+
+						<th:block th:if="${session.errorMsg}">
+							<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+							<th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+						</th:block>
+						<!-- session message -->
+
+					</div>
+					<div class="save-admin">
+						<!-- form add admin -->
+						<form action="/admin/save-admin" enctype="multipart/form-data" method="post">
+							<div class="row">
+								<div class="col">
+									<div class="form-floating mb-3">
+										<input required class="form-control" name="name" type="text" placeholder="">
+										<label for="name">Full Name</label>
+									</div>
+								</div>
+
+								<div class="col">
+									<div class="form-floating mb-3">
+										<input required class="form-control" name="mobileNumber" type="number"
+											placeholder="">
+										<label for="mobile-number">Mobile Number</label>
+									</div>
+								</div>
+							</div>
+
+							<div class="form-floating mb-3">
+								<input required class="form-control" name="email" type="email" placeholder="">
+								<label for="email">Email</label>
+							</div>
+
+
+							<div class="row">
+								<div class="col">
+									<div class="form-floating mb-3">
+										<input required class="form-control" name="address" type="text" placeholder="">
+										<label for="adress">Address</label>
+									</div>
+								</div>
+
+								<div class="col">
+									<div class="form-floating">
+										<input required class="form-control" name="city" type="text" placeholder="">
+										<label for="city">City</label>
+									</div>
+								</div>
+
+							</div>
+
+							<div class="row">
+								<div class="col">
+									<div class="form-floating mb-3">
+										<input required class="form-control" name="state" type="text" placeholder="">
+										<label for="state">State</label>
+									</div>
+
+								</div>
+
+								<div class="col">
+									<div class="form-floating mb-3">
+										<input required class="form-control" name="pincode" type="number"
+											placeholder="">
+										<label for="pincode">Pin code</label>
+									</div>
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col">
+									<div class="form-floating mb-3">
+										<input required class="form-control" name="password" type="password"
+											placeholder="">
+										<label for="password">Password</label>
+									</div>
+								</div>
+								<div class="col">
+									<div class="form-floating mb-3">
+										<input required class="form-control" name="cpassword" type="password"
+											placeholder="">
+										<label for="confirmPassword">Confirm Password</label>
+									</div>
+
+								</div>
+							</div>
+							<div class="mb-3 form-floating">
+								<input class="form-control" name="img" type="file">
+								<label class="profileImage">Profile Image</label>
+							</div>
+							<button type="submit" class="btn bg-primary text-white col-md-12">Add admin</button>
+						</form>
+						<!-- form add admin -->
+
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+	</section>
+</body>
+
+</html>

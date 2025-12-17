@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Insert title here</title>
+</head>
+
+<body>
+	<section>
+		<div class="px-4 mt-4 py-4">
+			<div class="row justify-content-center">
+				<div class="col-md-3">
+					<div class="card shadow border-0">
+						<div class="card-header text-center p-0">
+							<!-- title -->
+							<p class="fs-4 fw-bold mb-0 py-3 bg-dark text-primary border-0">Add Category</p>
+							<!-- title -->
+
+							<!-- session message -->
+							<th:block th:if="${session.succMsg}">
+								<p class="text-success fw-bold">[[${session.succMsg}]]</p>
+								<th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+
+							<th:block th:if="${session.errorMsg}">
+								<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+								<th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+							<!-- session message -->
+
+
+						</div>
+						<div class="card-body">
+							<!-- form add category -->
+							<form action="/admin/saveCategory" method="post" enctype="multipart/form-data">
+								<div class="mb-3 form-floating">
+									<input type="text" name="name" class="form-control" placeholder="">
+									<label for="name">Enter Category</label>
+								</div>
+
+								<div class="mb-3">
+									<label>Status</label>
+
+									<div class="form-check">
+										<input class="form-check-input" type="radio" checked value="true"
+											name="isActive" id="flexRadioDefault1">
+										<label class="form-check-label" for="flexRadioDefault1">
+											Active
+										</label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input" type="radio" name="isActive" value="false"
+											id="flexRadioDefault2">
+										<label class="form-check-label" for="flexRadioDefault2">
+											Inactive
+										</label>
+									</div>
+
+								</div>
+
+								<div class="mb-3 form-floating">
+									<input type="file" name="file" class="form-control">
+									<label>Upload Image</label>
+								</div>
+								<!-- submit -->
+								<button class="btn btn-primary col-md-12 mt-2">Save</button>
+								<!-- submit -->
+
+							</form>
+							<!-- form add category -->
+
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-8">
+					<div class="card border-0 shadow">
+						<!-- title -->
+						<p class="card-header text-center fs-4 fw-bold py-3 bg-dark text-primary border-0">Category list
+						</p>
+						<!-- title -->
+
+						<div class="card-body">
+							<table class="table">
+								<thead>
+									<tr>
+										<th scope="col">Sl No</th>
+										<th scope="col">Category</th>
+										<th scope="col">Status</th>
+										<th scope="col">Image</th>
+										<th scope="col">Action</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr th:each="cat,c:${categories}">
+										<th scope="row">[[${c.count}]]</th>
+										<td>[[${cat.name}]]</td>
+										<td>[[${cat.isActive}]]</td>
+										<td>
+											<img th:src="@{'/img/category_img/'+${cat.image}}" width="50px"
+												height="50px">
+										</td>
+										<td>
+											<div class="btn-group">
+												<a th:href="@{'/admin/loadEditCategory/'+${cat.id}}"
+													class="btn btn-primary btn-sm rounded-start-3">
+													<i class="fa fa-pencil"></i>
+												</a>
+												<a th:href="@{'/admin/deleteCategory/'+${cat.id}}"
+													class="btn btn-danger btn-sm rounded-end-3">
+													<i class="fa fa-trash"></i>
+												</a>
+											</div>
+										</td>
+									</tr>
+
+								</tbody>
+							</table>
+
+							<div class="row">
+								<div class="col-md-4">Total Category :
+									[[${totalElements}]]</div>
+								<div class="col-md-6">
+									<nav aria-label="Page navigation example">
+										<ul class="pagination">
+											<li class="page-item" th:classappend="${isFirst} ? 'disabled':''">
+												<a class="page-link" th:href="@{'/admin/category?pageNo='+${pageNo-1}}"
+													aria-label="Previous">
+													<span aria-hidden="true">&laquo;</span>
+												</a>
+											</li>
+
+											<li th:each="i:${#numbers.sequence(1,totalPages)}" class="page-item"
+												th:classappend="${pageNo+1==i}?'active':''" ]]>
+												<a class="page-link" th:href="@{'/admin/category?pageNo='+${i-1}}">
+													[[${i}]]
+												</a>
+											</li>
+
+											<li class="page-item" th:classappend="${isLast} ? 'disabled':''">
+												<a class="page-link" th:href="@{'/admin/category?pageNo='+${pageNo+1}}"
+													aria-label="Next">
+													<span aria-hidden="true">&raquo;</span>
+												</a>
+											</li>
+										</ul>
+									</nav>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+
+</html>

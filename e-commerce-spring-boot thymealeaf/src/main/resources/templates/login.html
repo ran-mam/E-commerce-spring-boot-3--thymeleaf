@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Insert title here</title>
+</head>
+
+<body>
+	<section class="login">
+		<div class="container p-5">
+			<div class="row">
+				<div class="col-md-6 p-5">
+					<img class="img-fuid w-100" id="img-ecommerce" alt="ecom img" th:src="@{img/ecom.png}">
+				</div>
+				<div class="col-md-6 mt-3 p-5">
+					<div class="card shadow-lg p-3 mb-5 rounded border-0">
+						<div class="card-header bg-transparent">
+							<!-- message -->
+							<div th:if="${param.error}" class="text-danger text-center">
+								<th:block th:if="${session.SPRING_SECURITY_LAST_EXCEPTION!=null}">
+									[[${session.SPRING_SECURITY_LAST_EXCEPTION.message}]]
+								</th:block>
+							</div>
+							<div th:if="${param.logout}" class="text-dark text-center">
+								Logout Successfully</div>
+							<!-- message -->
+							<p class="fs-4 fw-bold text-center">Login</p>
+						</div>
+						<div class="card-body py-5">
+							<!-- form -->
+							<form action="/login" method="post">
+								<div class="form-floating mb-4">
+									<input type="text"
+										class="form-control border-0 rounded-0 border-bottom border-dark shadow"
+										id="email" placeholder="Enter email" name="username" required>
+									<label for="email">Email</label>
+								</div>
+
+								<div class="form-floating mt-4 mb-4">
+									<input required
+										class="form-control border-0 rounded-0 border-bottom border-dark shadow"
+										name="password" type="password" placeholder="Enter password">
+									<label>Password</label>
+								</div>
+								<!-- submit -->
+								<button type="submit" class="btn bg-dark text-white w-100">Login</button>
+								<!-- submit -->
+							</form>
+							<!-- form -->
+						</div>
+
+						<div class="card-footer text-center bg-transparent">
+							<a href="/forgot-password" class="text-dark text-decoration-none fw-bold">
+								Forgot Password</a><br>
+							Don't have an account ?
+							<a href="/register" class="text-dark text-decoration-none fw-bold">Create one</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</section>
+</body>
+
+</html>

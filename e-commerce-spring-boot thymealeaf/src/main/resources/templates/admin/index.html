@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Insert title here</title>
+</head>
+
+<body>
+	<section class="dashboard-admin">
+		<div class="px-4">
+			<!-- title -->
+			<p class="text-center fs-3 fw-bolder mt-3">Admin Dashboard</p>
+			<!-- title -->
+			<p></p>
+			<hr>
+
+			<div class="row mt-4">
+				<div class="col-lg-6">
+					<canvas id="chartBarAdmin" style="width:100%;max-width:600px"></canvas>
+				</div>
+				<div class="col-lg-6">
+					<canvas id="chartLineAdmin" style="width:100%;max-width:600px"></canvas>
+				</div>
+			</div>
+
+			<div class="row p-5">
+				<div class="col-md-4 mt-4">
+					<a href="/admin/add-admin" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-primary">
+								<i class="fa fa-user-plus fa-3x"></i>
+								<h4>Add Admin</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 mt-4">
+					<a href="/admin/users?type=2" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-primary">
+								<i class="fa fa-circle-user fa-3x"></i>
+								<h4>Admin</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+
+			</div>
+		</div>
+	</section>
+</body>
+</html>
+
+
+
+<script th:inline="javascript">
+	var products = /*[[${products}]]*/ null;
+	console.log(products)
+	
+	var t_x = products.map(x => x["title"]);
+	var t_y = products.map(x => x["price"]);
+
+	// bar
+	const xValues1 = t_x;
+	const yValues1 = t_y;
+
+
+	new Chart("chartBarAdmin", {
+		type: "bar",
+		data: {
+			labels: xValues1,
+			datasets: [{
+				backgroundColor: 'orange',
+				data: yValues1
+			}]
+		},
+		options: {
+			legend: { display: false },
+			title: {
+				display: true,
+				text: "Product price"
+			}
+		}
+	});
+	// bar
+
+
+	// line
+	const xValues2 = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+	new Chart("chartLineAdmin", {
+		type: "line",
+		data: {
+			labels: xValues2,
+			datasets: [{
+				data: [860, 1140, 1060, 1060, 1070, 1110, 1330, 2210, 7830, 2478],
+				borderColor: "orange",
+				fill: false
+			}, {
+				data: [1600, 1700, 1700, 1900, 2000, 2700, 4000, 5000, 6000, 7000],
+				borderColor: "black",
+				fill: false
+			}, {
+				data: [300, 700, 2000, 5000, 6000, 4000, 2000, 1000, 200, 100],
+				borderColor: "black",
+				fill: false
+			}]
+		},
+		options: {
+			legend: { display: false }
+		}
+	});
+	// line
+</script>
+
